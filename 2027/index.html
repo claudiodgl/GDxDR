@@ -64,6 +64,13 @@ nav.links a:hover{color:var(--paper)}
 .cta-short{display:none;text-transform:none;letter-spacing:.04em}
 @media (max-width:600px){.cta .cta-full{display:none}.cta .cta-short{display:inline}.cta{padding:8px 11px}header.top .wrap{gap:12px}}
 
+/* "OPEN" tag, drawn like the '27 in the logo; remove the <svg class="tag-open"> elements after the submission deadline */
+.tag-open{display:inline-block;flex:none;height:9px;width:calc(9px * 137 / 43);overflow:visible;stroke:#121310;stroke-width:7;paint-order:stroke;stroke-linejoin:round}
+nav.links .tag-open{margin-left:2px;vertical-align:6px;margin-block:-4px 0}
+.cta{position:relative}
+.cta .tag-open{position:absolute;top:-5px;right:-7px;height:10px;width:calc(10px * 137 / 43)}
+h2 .tag-open{height:13px;width:calc(13px * 137 / 43);margin-left:4px;vertical-align:.6em}
+
 /* hero */
 .hero{border-bottom:1px solid var(--line)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding-block:40px 48px}
@@ -151,6 +158,22 @@ h2{transition:color .3s}
 section.band.active h2{color:var(--gd-t)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}
 .legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--paper)}
+
+/* how to submit */
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 20px;padding:24px 0;border-bottom:1px solid var(--line)}
+.step .n{font-family:var(--f-dots);font-weight:900;font-size:3rem;line-height:.9;color:var(--gd-t)}
+.step:nth-child(even) .n{color:var(--dr-t)}
+.step .in{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.step p{margin:0;color:var(--soft);font-size:.98rem}
+.step code{font-family:var(--f-mono);font-size:.84em;color:var(--paper);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:1px 5px;overflow-wrap:anywhere}
+.blind{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 32px;width:100%}
+.blind strong{color:var(--paper)}
+.pcs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;margin:0;padding:14px 18px;border:1px solid var(--line);background:var(--panel);font-size:.95rem}
+.pcs dt{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.04em;color:var(--mute);align-self:center}
+.pcs dd{margin:0;font-weight:700;color:var(--paper)}
+:root[data-theme="light"] .pcs{border-color:var(--paper)}
+@media (max-width:600px){.step{grid-template-columns:36px minmax(0,1fr);gap:0 12px}.step .n{font-size:2.2rem}.pcs{grid-template-columns:minmax(0,1fr);gap:0;width:100%}.pcs dd+dt{margin-top:10px}}
 
 /* formats */
 .formats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
@@ -356,6 +379,8 @@ footer .brand{font-size:1.4rem;margin:0}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="gOpen" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#ffff00"/><stop offset="1" stop-color="#22ff22"/></linearGradient></defs>
+  <symbol id="tag-open" viewBox="-6 3 137 43" overflow="visible"><text x="0" y="40" font-family="Arial, 'Helvetica Neue', Helvetica, 'Liberation Sans', sans-serif" font-weight="700" font-size="44" letter-spacing="0" fill="url(#gOpen)">OPEN</text></symbol>
   <symbol id="mark" viewBox="8 8 124 124">
     <ellipse cx="70" cy="104" rx="54" ry="16" stroke="#2ee24a" stroke-width="2" opacity="0.6" fill="none"/>
     <path d="M32 40 L48 24 M64 30 L86 18 M98 38 L116 28 M52 58 L70 46 M48 24 L64 30 M86 18 L98 38 M70 46 L86 18 M32 40 L52 58" stroke="#f5e400" stroke-width="2" opacity="0.8" stroke-linecap="round" fill="none"/>
@@ -379,13 +404,13 @@ footer .brand{font-size:1.4rem;margin:0}
       <a href="#dates">Dates</a>
       <a href="#about">About</a>
       <a href="#topics">Topics</a>
-      <a href="#call">Call</a>
+      <a href="#call">Call<svg class="tag-open" role="img" aria-label="open"><use href="#tag-open"/></svg></a>
       <a href="#program">Program</a>
       <a href="#people">Program chairs</a>
       <a href="#photos">GDxDR '26</a>
     </nav>
     <button class="theme" id="theme" type="button" aria-label="Switch to light mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg><span id="themeLabel">Light</span></button>
-    <a class="cta" href="#call" aria-label="Call for papers"><span class="cta-full">Call for papers</span><span class="cta-short">CfP</span></a>
+    <a class="cta" href="#call" aria-label="Call for papers (open)"><span class="cta-full">Call for papers</span><span class="cta-short">CfP</span><svg class="tag-open" role="img" aria-label="open"><use href="#tag-open"/></svg></a>
   </div>
 </header>
 
@@ -473,7 +498,7 @@ footer .brand{font-size:1.4rem;margin:0}
 
   <section class="band" id="call">
     <div class="wrap">
-      <div class="rail"><h2>Call for papers</h2></div>
+      <div class="rail"><h2>Call for <span class="nowrap">papers<svg class="tag-open" role="img" aria-label="open"><use href="#tag-open"/></svg></span></h2></div>
       <div class="body">
         <p class="prose" style="margin:0;color:var(--soft)">We invite researchers, practitioners and educators interested in the connections between <span class="gd">GD</span> and <span class="dr">DR</span>, from established scholars to early-career researchers. We particularly encourage work that shows cross-domain relevance, proposes new methodological approaches, or reports on concrete application scenarios.</p>
         <div class="formats">
@@ -483,9 +508,32 @@ footer .brand{font-size:1.4rem;margin:0}
         <ul class="checks">
           <li><span>Accepted papers are published in the <a href="https://diglib.eg.org/" target="_blank" rel="noopener">Eurographics Digital Library</a>.</span></li>
           <li><span>Accepted papers are presented as lightning talks of 5–10 minutes, leaving time for discussion.</span></li>
-          <li><span>Papers are submitted through <a href="https://new.precisionconference.com/" target="_blank" rel="noopener">PCS (Precision Conference System)</a>.</span></li>
-          <li><span>Submission opening, paper template and copyright form: <strong class="tba">TBA</strong>.</span></li>
+          <li><span>Both single-blind and double-blind (anonymous) submissions are accepted.</span></li>
+          <li><span>Copyright form: <strong class="tba">TBA</strong>.</span></li>
         </ul>
+        <h3 id="submit">How to submit</h3>
+        <ol class="steps">
+          <li class="step"><span class="n" aria-hidden="true">1</span><div class="in">
+            <h3>Write your paper with the LaTeX template</h3>
+            <p>Use the <span class="gd">GD</span>x<span class="dr">DR</span> '27 template, based on the Eurographics style. The limit is 4 pages, including references.</p>
+            <a class="ghost" href="files/GDxDR27_Template.zip" download>Download LaTeX template (.zip) ↓</a>
+          </div></li>
+          <li class="step"><span class="n" aria-hidden="true">2</span><div class="in">
+            <h3>Choose single-blind or double-blind</h3>
+            <p>The choice is yours. The template has a switch for it in the main <code>.tex</code> file.</p>
+            <div class="blind">
+              <p><strong>Single-blind:</strong> reviewers see who you are. Keep <code>\anonymousfalse</code>, the default.</p>
+              <p><strong>Double-blind:</strong> activate <code>\anonymoustrue</code> to hide names, affiliations and ORCIDs. Please also check the text, self-citations, links and figures for anything that identifies you.</p>
+            </div>
+          </div></li>
+          <li class="step"><span class="n" aria-hidden="true">3</span><div class="in">
+            <h3>Submit on PCS</h3>
+            <p>Submissions are open until 15 Feb 2027 (AoE). Sign in to the Precision Conference System (PCS), go to <em>Submissions</em>, and under <em>Make a new submission to</em> select:</p>
+            <dl class="pcs"><dt>Society</dt><dd>Eurographics</dd><dt>Conference/Journal</dt><dd>EuroVis 2027</dd><dt>Track</dt><dd>EuroVis 2027 GDxDR Workshop</dd></dl>
+            <p>Then press <em>Go</em>.</p>
+            <a class="ghost" href="https://new.precisionconference.com/submissions" target="_blank" rel="noopener">Open PCS ↗</a>
+          </div></li>
+        </ol>
       </div>
     </div>
   </section>
